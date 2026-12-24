@@ -35,8 +35,6 @@ confirm() {
   [[ "$reply" =~ ^[Yy] ]]
 }
 
-# ---------------------------------------------------------------- platform ---
-
 OS="$(uname -s)"
 DISTRO_ID=""
 IS_STEAMOS=0
@@ -56,8 +54,6 @@ case "$OS" in
 esac
 
 info "platform: $PLATFORM"
-
-# ------------------------------------------------------------------- godot ---
 
 GODOT_CMD=()
 
@@ -120,8 +116,6 @@ install_godot() {
   esac
 }
 
-# ------------------------------------------------------------------ dotnet ---
-
 # The GodotSharp Flatpak bundles its own .NET SDK, so a host SDK is only needed
 # when Godot is not running inside that sandbox.
 needs_host_dotnet() {
@@ -167,8 +161,6 @@ install_dotnet() {
   esac
 }
 
-# ------------------------------------------------------------------- checks ---
-
 MISSING=()
 
 if detect_godot; then
@@ -204,8 +196,6 @@ if [[ $CHECK_ONLY -eq 1 ]]; then
   exit 1
 fi
 
-# ----------------------------------------------------------------- install ---
-
 for item in "${MISSING[@]:-}"; do
   case "$item" in
     godot)  install_godot ;;
@@ -217,8 +207,6 @@ if [[ ${#MISSING[@]} -gt 0 ]]; then
   detect_godot || fail "Godot still not found after install; set GODOT=/path/to/godot"
   info "using Godot: ${GODOT_CMD[*]}"
 fi
-
-# ------------------------------------------------------------------ import ---
 
 info "importing the project (this generates .godot/ and builds the C# solution)"
 if ! "${GODOT_CMD[@]}" --headless --path "$PROJECT_DIR" --import >/dev/null 2>&1; then
