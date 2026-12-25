@@ -26,4 +26,4 @@ A minimal top-down RPG starter for Godot **4.7** with the **.NET (C#)** build â€
 
 ## Licence
 
-See [LICENCE](LICENCE)/[LICENSE](LICENSE). Contributions accepted under the same terms.
+See [LICENCE](LICENSE). Contributions accepted under the same terms.
